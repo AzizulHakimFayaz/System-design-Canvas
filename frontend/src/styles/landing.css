@@ -332,8 +332,8 @@
 }
 
 .rs-hero-subtitle {
-  margin: 0 0 30px;
-  max-width: 470px;
+  margin: 0 0 28px;
+  max-width: 520px;
   color: var(--rs-text-muted);
   font-size: 15px;
   line-height: 1.55;
@@ -404,31 +404,35 @@
   position: relative;
   perspective: 1500px;
   width: 100%;
-  margin: 20px auto 0;
-  padding-top: 297px;
+  margin: 14px auto 0;
+  padding-top: 300px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* Giant 3D Metallic/Glass Torus Ring Behind App */
+/* Monumental Orbital Architecture Wheel Behind App (matches RedSun 1144px scale) */
 .rs-circle-wrapper {
   position: absolute;
-  top: 0;
+  top: -136px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(920px, 96vw);
-  height: min(920px, 96vw);
+  width: min(1160px, 98vw);
+  height: calc(min(1160px, 98vw) + 120px);
+  padding-top: 120px;
   pointer-events: none;
   z-index: 1;
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  /* Full unobstructed glow on top (0-46%); smoothly fades to 0 before the bottom of the app frame */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0, 0, 0, 0) 63%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 46%, rgba(0, 0, 0, 0) 63%);
 }
 
 .rs-ring-unfold-layer {
   width: 100%;
-  height: 100%;
+  height: min(1160px, 98vw);
   position: relative;
   display: flex;
   align-items: center;
@@ -449,106 +453,55 @@
 /* Deep burnt-orange inner cavity glow matching uploaded screenshots */
 .rs-ring-core-glow {
   position: absolute;
-  top: 10%;
-  width: 66%;
-  height: 54%;
+  top: 9%;
+  width: 72%;
+  height: 56%;
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(230, 102, 20, 0.68) 0%,
-    rgba(165, 62, 10, 0.38) 40%,
-    rgba(246, 111, 20, 0) 72%
+    rgba(235, 104, 20, 0.68) 0%,
+    rgba(168, 62, 10, 0.36) 42%,
+    rgba(246, 111, 20, 0) 74%
   );
-  filter: blur(34px);
+  filter: blur(40px);
   z-index: 0;
 }
 
-/* The Brushed Metallic 3D Torus Donut with Razor Specular Rims & Flame Arc */
-.rs-torus-shell {
+/* Custom System Design Canvas Orbital Architecture Wheel */
+.rs-arch-wheel {
   position: relative;
-  width: 78%;
-  height: 78%;
-  border-radius: 50%;
-  z-index: 2;
-  box-shadow:
-    0 -16px 65px rgba(255, 173, 117, 0.36),
-    0 -3px 22px rgba(255, 255, 255, 0.26),
-    0 0 96px rgba(246, 111, 20, 0.22);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Torus ring body: blazing golden-orange top arch fading smoothly into brushed obsidian metal */
-.rs-torus-body {
+.rs-arch-top-flare {
   position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: conic-gradient(
-    from -64deg at 50% 50%,
-    #ffc278 0deg,
-    #f67618 36deg,
-    #d4480c 68deg,
-    #522414 98deg,
-    #1b1f29 138deg,
-    #0b0e15 198deg,
-    #1e232e 268deg,
-    #4c2d1f 304deg,
-    #d45212 332deg,
-    #ffc278 360deg
-  );
-  -webkit-mask-image: radial-gradient(
-    circle at 50% 50%,
-    transparent 0%,
-    transparent 56.8%,
-    #000 57.4%,
-    #000 99.4%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle at 50% 50%,
-    transparent 0%,
-    transparent 56.8%,
-    #000 57.4%,
-    #000 99.4%,
-    transparent 100%
-  );
-}
-
-/* Razor-crisp metallic 3D inner & outer rim highlights + dark glass bevel */
-.rs-torus-bevel {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 50% 50%,
-    transparent 56.6%,
-    rgba(255, 255, 255, 0.78) 57.2%,
-    rgba(255, 255, 255, 0.16) 59.2%,
-    rgba(0, 0, 0, 0.42) 65%,
-    rgba(255, 220, 185, 0.1) 83%,
-    rgba(255, 255, 255, 0.28) 97.4%,
-    rgba(255, 255, 255, 0.96) 99.2%,
-    transparent 100%
-  );
-  mix-blend-mode: screen;
-  opacity: 0.94;
-}
-
-/* Soft luminous top arch bloom */
-.rs-torus-flare {
-  position: absolute;
-  top: -28px;
+  top: -1%;
   left: 50%;
   transform: translateX(-50%);
-  width: 74%;
-  height: 170px;
+  width: 72%;
+  height: 190px;
   border-radius: 50%;
   background: radial-gradient(
-    ellipse at 50% 58%,
-    rgba(255, 224, 184, 0.76) 0%,
-    rgba(246, 111, 20, 0.46) 40%,
+    ellipse at 50% 60%,
+    rgba(255, 220, 176, 0.66) 0%,
+    rgba(246, 111, 20, 0.42) 42%,
     rgba(246, 111, 20, 0) 74%
   );
-  filter: blur(26px);
-  z-index: 3;
+  filter: blur(32px);
+  z-index: 1;
+}
+
+.rs-arch-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 -12px 42px rgba(246, 111, 20, 0.28));
 }
 
 /* App Showcase Wrapper & RedSun Fade Curtain */
@@ -569,14 +522,14 @@
 /* Smooth black fade curtain behind app (exact RedSun .fade) */
 .rs-app-fade-curtain {
   position: absolute;
-  inset: -21% -14% -12%;
+  inset: -20% -20% -260px;
   z-index: 1;
   pointer-events: none;
   will-change: transform;
   background-image: linear-gradient(
     180deg,
     rgba(6, 9, 16, 0) 0%,
-    #060910 24%
+    #060910 22%
   );
 }
 

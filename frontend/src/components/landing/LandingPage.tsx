@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import type { WorkspaceUser } from '../../utils/storage';
+import { ArchitectureOrbitalRing } from './ArchitectureOrbitalRing';
 import { HeroCanvasDemo } from './HeroCanvasDemo';
 import '../../styles/landing.css';
 
@@ -291,8 +292,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
             <div className="rs-load-3">
               <p className="rs-hero-subtitle">
-                Gain clarity and map every engineering tradeoff with SysCanvas. Our interactive
-                canvas turns complex architectures into crystal-clear systems.
+                Gain clarity and map every engineering tradeoff with SysCanvas.
+                <br />
+                Our interactive canvas turns complex systems into clear blueprints.
               </p>
             </div>
 
@@ -314,17 +316,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             </div>
           </div>
 
-          {/* Massive 3D Brushed-Metallic Solar Ring + Unfolding Animated Canvas Showcase */}
+          {/* Bespoke System Design Canvas Orbital Architecture Wheel + Unfolding Animated Canvas Showcase */}
           <div className="rs-home-app-wrapper">
             <div className="rs-circle-wrapper" aria-hidden="true">
               <div className="rs-ring-unfold-layer">
                 <div ref={ringScrollRef} className="rs-ring-scroll-layer">
-                  <div className="rs-ring-core-glow" />
-                  <div className="rs-torus-shell">
-                    <div className="rs-torus-body" />
-                    <div className="rs-torus-bevel" />
-                    <div className="rs-torus-flare" />
-                  </div>
+                  <ArchitectureOrbitalRing />
                 </div>
               </div>
             </div>
